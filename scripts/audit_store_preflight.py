@@ -56,6 +56,13 @@ for term in ("privacy policy", "chordata atlas", "offline", "quiz scores",
         assert "not transmitted" in policy, "Missing policy disclosure: not transmitted"
     else:
         assert term in policy, f"Missing policy disclosure: {term}"
+contact_email = "rameshgascngl@gmail.com"
+assert f'href="mailto:{contact_email}">{contact_email}</a>' in policy, (
+    "Public privacy policy must show the developer contact email")
+assert f'private const val PRIVACY_CONTACT_EMAIL = "{contact_email}"' in inapp, (
+    "In-app privacy policy must use the public developer contact email")
+assert inapp.count("$PRIVACY_CONTACT_EMAIL") == 2, (
+    "Both in-app privacy translations must display the developer contact email")
 pages_index = (ROOT / "docs/index.html").read_text(encoding="utf-8").lower()
 assert 'privacy-policy.html' in pages_index and 'chordata atlas' in pages_index, (
     "GitHub Pages publishing entry must lead to the existing policy")

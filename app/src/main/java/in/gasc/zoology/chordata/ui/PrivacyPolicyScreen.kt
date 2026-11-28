@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import `in`.gasc.zoology.chordata.domain.ReadingLanguage
 
+private const val PRIVACY_CONTACT_EMAIL = "rameshgascngl@gmail.com"
+
 /** In-app privacy disclosure; all data paths are local to this APK. */
 @Composable
 fun PrivacyPolicyPage(language: ReadingLanguage, textScale: Float,
@@ -102,8 +104,8 @@ fun PrivacyPolicyPage(language: ReadingLanguage, textScale: Float,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.testTag("privacy-policy-heading"),
                 color = MaterialTheme.colorScheme.primary)
-            Text(tr("Chordata Atlas · Updated 12 November 2026",
-                "Chordata Atlas · புதுப்பிப்பு: 12 நவம்பர் 2026"),
+            Text(tr("Chordata Atlas · Updated 28 November 2026",
+                "Chordata Atlas · புதுப்பிப்பு: 28 நவம்பர் 2026"),
                 fontSize = (12f * scale).sp,
                 lineHeight = (18f * scale).sp)
         }
@@ -176,8 +178,8 @@ fun PrivacyPolicyPage(language: ReadingLanguage, textScale: Float,
         }
         item { PrivacySection(scale,
             tr("Privacy enquiries", "தனியுரிமை தொடர்பான கேள்விகள்"),
-            tr("For enquiries about this app's privacy practices, use the developer contact details shown on its Google Play listing.",
-               "இச்செயலியின் தனியுரிமை நடைமுறைகள் குறித்த கேள்விகளுக்கு Google Play செயலி விவரப் பக்கத்தில் உள்ள உருவாக்குநர் தொடர்புத் தகவலைப் பயன்படுத்தவும்.")
+            tr("For privacy enquiries or grievances, email the developer at $PRIVACY_CONTACT_EMAIL.",
+               "தனியுரிமை தொடர்பான கேள்விகள் அல்லது குறைகளுக்குச் செயலி உருவாக்குநருக்கு $PRIVACY_CONTACT_EMAIL என்ற முகவரியில் மின்னஞ்சல் அனுப்பலாம்.")
         ) }
         item { Spacer(Modifier.height(8.dp)) }
     }
